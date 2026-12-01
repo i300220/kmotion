@@ -1,8 +1,12 @@
-19 sept 2025
+1 dec 2026:
+
+dropped mod_python in favor of wsgi
+
+19 sept 2025:
 
 adapted for motion Version 4.5.1 from motion Version 4.3.2
 
-14 oct 2020
+14 oct 2020:
 
 adapted for motion Version 4.3.2 from motion Version 3.4.1
 Edits are in kmotion/core/init_motion.py
