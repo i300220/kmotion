@@ -22,6 +22,7 @@ python v3.13.x
 ou
 
 sudo apt-get install apache2 motion python libapache2-mod-wsgi-py3
+
 sudo a2enmod wsgi
 
 sudo vi /etc/apache2/conf-available/kmotion-wsgi.conf
