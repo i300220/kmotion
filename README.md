@@ -23,6 +23,7 @@ ou
 
 sudo apt-get install apache2 motion python libapache2-mod-wsgi-py3
 sudo aenmod wsgi
+
 sudo vi /etc/apache2/conf-available/kmotion-wsgi.conf
 
 ajouter cette ligne: WSGIDaemonProcess kmotion user=shizuma group=www-data threads=4
