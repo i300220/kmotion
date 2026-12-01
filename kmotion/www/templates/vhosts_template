@@ -8,7 +8,11 @@ Listen %port%
     DocumentRoot %www_dir%
     Options -Indexes
     #UserDir disabled root 
-    
+    WSGIProcessGroup kmotion
+    WSGIApplicationGroup %{GLOBAL}
+    # sans slash final : attrape /cgi_bin/xmlHttp_xxx.py exactement
+    # comme faisait mod_python (le JS n'appelle jamais /cgi_bin/ nu)
+    WSGIScriptAliasMatch ^/cgi_bin/?(.*)$ /home/shizuma/kmotion-4.5/www-new/kmotion_wsgi.py    
     <Directory />
     #Order Deny,Allow
     #Deny from All
@@ -25,11 +29,19 @@ Listen %port%
         Require all granted
     </Directory>
     
-    <Directory %cgi_bin_dir%>
-	AddHandler mod_python .py
-        PythonHandler mod_python.publisher
-	# Display python errors to web browser - useful for debug
-        PythonDebug On
+#    <Directory %cgi_bin_dir%>
+#	AddHandler mod_python .py
+#        PythonHandler mod_python.publisher
+#	# Display python errors to web browser - useful for debug
+#        PythonDebug On
+#        WSGIDaemonProcess kmotion user=shizuma group=www-data threads=4
+#    </Directory>
+    <Directory /home/shizuma/kmotion-4.5/www-new>
+        Options None
+        Require all granted
+    </Directory>
+    <Directory /home/shizuma/kmotion-4.5/www-new/www/cgi_bin>
+        SetHandler None
     </Directory>
     
     Alias /images_dbase/ %images_dbase_dir%/
